@@ -66,9 +66,14 @@ from_release() {
   want=$(grep " $name\$" "$tmp/checksums.txt" | cut -d' ' -f1)
   if have sha256sum; then got=$(sha256sum "$tmp/$name" | cut -d' ' -f1); else got=$(shasum -a 256 "$tmp/$name" | cut -d' ' -f1); fi
   [ -n "$want" ] && [ "$want" = "$got" ] || die "checksum mismatch for $name"
-  # Built by this repository's release workflow (when a signed-in GitHub CLI can check).
+  # The checksum only catches a broken download: it ships in the same release. Provenance proves
+  # release.yml built the archive; it needs a signed-in GitHub CLI.
   if have gh && gh auth status >/dev/null 2>&1; then
-    gh attestation verify "$tmp/$name" --repo "$repo" >/dev/null 2>&1 || die "$name wasn't built by $repo's release workflow"
+    gh attestation verify "$tmp/$name" --repo "$repo" --signer-workflow "$repo/.github/workflows/release.yml" >/dev/null 2>&1 \
+      || die "$name wasn't built by $repo's release workflow"
+    say "· verified: built by $repo's release workflow"
+  else
+    say "· provenance not checked (sign in with gh to verify the archive was built by $repo's release workflow)"
   fi
   tar -xzf "$tmp/$name" -C "$tmp"
 }

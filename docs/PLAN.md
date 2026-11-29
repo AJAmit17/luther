@@ -243,6 +243,7 @@ Mac: `luther serve` (Go, one binary, launchd), listens on 127.0.0.1 only
 - [x] `CHANGELOG.md` backfilled from PRs #1–#25; `scripts/changelog.sh VERSION` adds the next section; the site's `/changelog` renders it, linked from the footer and the sitemap
 - [x] `release.yml` opens a PR for the Homebrew formula instead of pushing to `main`
 - [x] Trunk-based flow (PRs into `main`, releases are tags) in `CONTRIBUTING.md`; v0.1.1 tagged
+- [x] Release hardening: a tag ruleset (only the owner creates, moves or deletes `v*`), immutable releases (from v0.1.2; v0.1.0 and v0.1.1 predate it), Actions limited to GitHub-owned ones pinned by SHA, `release.yml` refuses a tag that isn't on `main`, `install.sh` pins provenance to `release.yml` and says when it couldn't check
 
 ### Phase 9l: More agents (Phase D, next)
 - [ ] GitHub Copilot CLI (#6), Kimi Code CLI (#11), Qwen Code (#12), Factory Droid (#13), Grok CLI (#14), Amp (#15): each over ACP where it has it; see the issues
