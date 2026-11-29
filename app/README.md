@@ -53,6 +53,16 @@ USB debugging must be enabled and authorised on the phone. The APK embeds its Ja
 
 The generated template signs local Release APKs with its development keystore. That is suitable for this device test, **not production/Play Store signing**. Do not commit signing secrets or generated native/build folders.
 
+### The APK on each release
+
+Each release builds this arm64 APK in `.github/workflows/release.yml` and attaches it as `luther-android-arm64.apk`, with its SHA-256 in the release's `checksums.txt`. Check a download with:
+
+```sh
+grep luther-android-arm64.apk checksums.txt | shasum -a 256 -c
+```
+
+To install, open the APK's link on the phone and allow the install; Android warns because it isn't from the Play Store. It is signed with the Expo template's development key, so it isn't a Play Store build.
+
 ## Layout of the code
 
 - `src/design/`: the design system. Tokens (`space`, `radius`, `size`, `shadow`, `motion`, `type`), the theme (`useTheme()`, `setAppearance`), and every component screens use: `Text`, `Icon`, `Press`, `Surface`, `Button`, `Chip`, `ListItem` + `Group`, `Field`, `EmptyState`, `Sheet`, menus, dialogs and the rest. Import from `@/design`.
