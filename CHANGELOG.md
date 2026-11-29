@@ -2,6 +2,14 @@
 
 What changed in each Luther release, newest first. Each line comes from the `## Release notes` section of the pull request linked after it. `scripts/changelog.sh VERSION` adds the next release's section; see [CONTRIBUTING.md](CONTRIBUTING.md#release-notes-and-the-changelog).
 
+## v0.1.2 — 2026-11-29
+
+- Releases include an Android APK (`luther-android-arm64.apk`) with its SHA-256 in `checksums.txt`, so Android users can install without building the app ([#31](https://github.com/AJAmit17/luther/pull/31))
+- The site lists all thirteen built-in agents and answers Windows, closed-app notifications and the audit in its questions ([#30](https://github.com/AJAmit17/luther/pull/30))
+- The README leads with the one-line installer and Homebrew (`brew install luther`), and states the phone apps are built from source until TestFlight ([#30](https://github.com/AJAmit17/luther/pull/30))
+- `docs/PLAN.md` is replaced by `docs/DECISIONS.md`, the design decisions and why ([#30](https://github.com/AJAmit17/luther/pull/30))
+- `install.sh` checks that the downloaded archive was built by Luther's release workflow itself, and says when it couldn't check ([#29](https://github.com/AJAmit17/luther/pull/29))
+
 ## v0.1.1 — 2026-11-29
 
 - The site has a changelog at https://getluther.pages.dev/changelog/, built from the release notes every pull request now carries ([#26](https://github.com/AJAmit17/luther/pull/26))
