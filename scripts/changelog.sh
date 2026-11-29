@@ -1,7 +1,7 @@
 #!/bin/sh
 # Adds a "## VERSION — date" section to CHANGELOG.md from the "## Release notes" of every PR
-# merged into main since the newest PR the changelog already lists. Run it on the release
-# branch and commit CHANGELOG.md with the release PR. Needs gh signed in to an account that sees the repo.
+# merged into main since the newest PR the changelog already lists. Run it on a branch from main,
+# merge CHANGELOG.md as its own PR, then tag that merge. Needs gh signed in to an account that sees the repo.
 set -eu
 version=${1:?usage: scripts/changelog.sh VERSION}
 cd "$(dirname "$0")/.."
