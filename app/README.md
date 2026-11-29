@@ -53,28 +53,15 @@ USB debugging must be enabled and authorised on the phone. The APK embeds its Ja
 
 The generated template signs local Release APKs with its development keystore. That is suitable for this device test, **not production/Play Store signing**. Do not commit signing secrets or generated native/build folders.
 
-### Release APK signing
+### The APK on each release
 
-Each release (see `.github/workflows/release.yml`) builds this arm64 APK, signs it with the release key, and attaches it as `luther-android-arm64.apk`, with its SHA-256 in `checksums.txt`. Without the key the release still ships the server and warns that it has no APK.
-
-Make the key once and keep a copy somewhere safe: Android installs an update only if it is signed with the same key as the app it replaces, so a lost key means every user uninstalls and installs again.
+Each release builds this arm64 APK in `.github/workflows/release.yml` and attaches it as `luther-android-arm64.apk`, with its SHA-256 in the release's `checksums.txt`. Check a download with:
 
 ```sh
-keytool -genkeypair -v -keystore luther-release.keystore -alias luther -keyalg RSA -keysize 4096 -validity 10000
+grep luther-android-arm64.apk checksums.txt | shasum -a 256 -c
 ```
 
-Then store it as repository secrets:
-
-```sh
-base64 -i luther-release.keystore | gh secret set ANDROID_KEYSTORE_BASE64 -R AJAmit17/luther
-gh secret set ANDROID_KEYSTORE_PASSWORD -R AJAmit17/luther
-gh secret set ANDROID_KEY_ALIAS -R AJAmit17/luther --body luther
-gh secret set ANDROID_KEY_PASSWORD -R AJAmit17/luther
-```
-
-`gh secret set` without `--body` asks for the value, so the passwords stay out of your shell history. Never commit the keystore.
-
-To install, open the APK's link on the phone and allow the install; Android warns because it isn't from the Play Store.
+To install, open the APK's link on the phone and allow the install; Android warns because it isn't from the Play Store. It is signed with the Expo template's development key, so it isn't a Play Store build.
 
 ## Layout of the code
 
