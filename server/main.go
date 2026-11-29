@@ -1,5 +1,5 @@
 // Luther: the Mac-side server. Runs the coding agents (Claude Code, Codex) on
-// this machine and serves them to paired phones. See docs/PLAN.md; each feature
+// this machine and serves them to paired phones. See docs/DECISIONS.md; each feature
 // is a package under internal/, wired together in internal/api.
 package main
 

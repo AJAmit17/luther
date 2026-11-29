@@ -2,7 +2,7 @@
 
 Control plane for the coding agents on a Mac (Claude Code, Codex), steered from a phone over a tailnet or Cloudflare tunnel. Go server in `server/`, Expo app in `app/`.
 
-**Before any work, read `docs/PLAN.md`**: spec, decision log, phase checklist. Resume at the first unchecked item; spec changes go into `docs/PLAN.md` in the same change as the code.
+**Before any work, read `README.md` and `docs/DECISIONS.md`.** A change that makes or reverses a design decision adds a row to `docs/DECISIONS.md` in the same change as the code; user-visible limits go in the README's Current limits.
 
 - Server: Go, stdlib first; `cd server && go vet ./... && go build ./...` before claiming done.
 - Server layout: one package per feature under `server/internal/` (protocol, config, auth, seal, e2e, hub, claude, claudeaccounts, claudedesktop, codex, acp, rpc, checkpoint, sessions, schedule, remote, terminal, workspace, uploads, usage, preview, cli; tiny helpers text/paths/httpx/env). Each exposes a small interface plus `Routes(mux, wrap)`; `internal/api` is the composition root and the only place that wires packages together. The agent seam is `hub.Runtime` (adapters: claude, codex, acp). New feature → new package, not a new file in another one.

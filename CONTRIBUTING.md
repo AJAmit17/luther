@@ -2,7 +2,7 @@
 
 Luther keeps agents and repositories on the user's machine while the phone steers them. Contributions should preserve that ownership model and make the daily workflow clearer, safer, or more reliable.
 
-The project is pre-release. Read [README.md](README.md), [docs/PLAN.md](docs/PLAN.md), and applicable `AGENTS.md` files first. Luther uses [Apache 2.0](LICENSE); intentionally submitted contributions follow section 5 unless separately agreed. Contributors retain copyright in their work.
+The project is pre-release. Read [README.md](README.md), [docs/DECISIONS.md](docs/DECISIONS.md), and applicable `AGENTS.md` files first. Luther uses [Apache 2.0](LICENSE); intentionally submitted contributions follow section 5 unless separately agreed. Contributors retain copyright in their work.
 
 ## Before writing code
 
