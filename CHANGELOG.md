@@ -2,8 +2,10 @@
 
 What changed in each Luther release, newest first. Each line comes from the `## Release notes` section of the pull request linked after it. `scripts/changelog.sh VERSION` adds the next release's section; see [CONTRIBUTING.md](CONTRIBUTING.md#release-notes-and-the-changelog).
 
-## v0.1.1 — not tagged yet
+## v0.1.1 — 2026-11-29
 
+- The site has a changelog at https://getluther.pages.dev/changelog/, built from the release notes every pull request now carries ([#26](https://github.com/AJAmit17/luther/pull/26))
+- App: Expo SDK 58 patch releases ([#26](https://github.com/AJAmit17/luther/pull/26))
 - `luther setup`: from install to the pairing QR in one command ([#25](https://github.com/AJAmit17/luther/pull/25))
 - One generic ACP client: every ACP agent is a command line, and `~/.luther/agents.json` adds your own ([#25](https://github.com/AJAmit17/luther/pull/25))
 - GitHub Copilot, Kimi Code, Qwen Code, Factory Droid, Grok and Amp are built in ([#25](https://github.com/AJAmit17/luther/pull/25))

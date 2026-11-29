@@ -136,21 +136,25 @@ Automated checks are not proof of physical-device, tunnel, live-agent, SSH, slee
 
 Include the user problem, why the approach helps, behavior/protocol/config changes, and verification results. Add native screenshots for visible changes; distinguish screenshots from mockups. State limitations and manual checks not performed.
 
-Update the specification when behavior changes.
+Update the specification when behavior changes. Do not publish secrets in fixtures/screenshots, push or tag releases without agreement, or rewrite another contributor's history.
 
-### Release notes and the changelog
+### Branches
 
-Every pull request into `main` has a `## Release notes` section in its description (the template has it). Write one line per user-visible change, starting with `- `, in words a user of the app or CLI would understand. A PR with only internal changes (CI, refactors, docs) writes `None`. The `release-notes` check fails until the section is there, and runs again when you edit the description. A release PR (`release/vX` into `main`) carries the notes for everything merged into its branch.
+Luther is trunk-based. Branch from `main`, keep the branch short-lived, and open the pull request against `main`; that's GitHub's default, so there is nothing to retarget. `main` stays releasable: a release is a tag on `main`, never a branch you merge into. Only when a shipped version needs a fix that can't wait for the next release does the owner cut `release/vX.Y` from that tag; the fix lands on `main` first and is cherry-picked there.
 
 `main` is protected: changes arrive only through pull requests that pass `server`, `app` and `release-notes`, with no force pushes, and only the owner (@AJAmit17) can merge them. `.github/CODEOWNERS` requests the owner's review on every PR.
 
-When cutting a release, on the release branch run:
+### Release notes and the changelog
+
+Every pull request into `main` has a `## Release notes` section in its description (the template has it). Write one line per user-visible change, starting with `- `, in words a user of the app or CLI would understand. A PR with only internal changes (CI, refactors, docs) writes `None`. The `release-notes` check fails until the section is there, and runs again when you edit the description.
+
+To cut a release, on a branch from `main` run:
 
 ```sh
 scripts/changelog.sh v0.1.2
 ```
 
-It adds a `## v0.1.2 — date` section to `CHANGELOG.md` with the notes of every PR merged into `main` since the newest one the changelog already lists (`None` and missing sections are skipped). Review it, commit it with the release PR, and the site's [/changelog](https://getluther.pages.dev/changelog/) shows it after the merge. After the tag, `release.yml` opens a PR that points the Homebrew formula at it; merge that too. Do not publish secrets in fixtures/screenshots, push or tag releases without agreement, or rewrite another contributor's history.
+It adds a `## v0.1.2 — date` section to `CHANGELOG.md` with the notes of every PR merged into `main` since the newest one the changelog already lists (`None` and missing sections are skipped). Review it and merge it as its own PR (its release note is `None`); the site's [/changelog](https://getluther.pages.dev/changelog/) shows it after the merge. Then tag that merge commit on `main` (`git tag -a v0.1.2 -m "Luther v0.1.2" && git push origin v0.1.2`). `release.yml` builds the release and opens a PR that points the Homebrew formula at the tag; merge that too.
 
 ## Releases and attribution
 
