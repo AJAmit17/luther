@@ -12,7 +12,7 @@
   <a href="#quick-start">Quick start</a> ·
   <a href="#agents">Agents</a> ·
   <a href="#build-the-iphone-app">iPhone app</a> ·
-  <a href="app/README.md#build-the-android-apk">Android app</a> ·
+  <a href="#get-the-android-app">Android app</a> ·
   <a href="#security-and-trust">Security</a> ·
   <a href="CONTRIBUTING.md">Contributing</a> ·
   <a href="LICENSE">Apache 2.0</a>
@@ -26,7 +26,7 @@ The Mac keeps the files and runs the agents. The phone is the controller. Reach 
 
 Agents: **Claude Code**, **Codex**, and every agent that speaks ACP: **Devin**, **OpenCode**, **Oh My Pi**, **Gemini CLI**, **Cursor**, **GitHub Copilot**, **Kimi**, **Qwen Code**, **Droid**, **Grok** and **Amp** built in, and any other you add in one line of JSON.
 
-**Status:** pre-release ([v0.1.1](https://github.com/AJAmit17/luther/releases/latest)). The server installs with one command on macOS (primary) and Linux. The iPhone and Android apps are not in the App Store or Play Store yet: you build them from source (a signed Release build on iPhone, a standalone APK on Android). TestFlight is next.
+**Status:** pre-release ([latest release](https://github.com/AJAmit17/luther/releases/latest)). The server installs with one command on macOS (primary) and Linux. The Android app is a [downloadable APK](#get-the-android-app) on each release. The iPhone app is built from source (a signed Release build) until TestFlight. Neither is in the App Store or Play Store yet.
 
 ## What you can do
 
@@ -88,7 +88,15 @@ The agent process runs with the server user's permissions. Use an account and wo
 
 A Mac with compatible Xcode, CocoaPods, Node **24.3+ within 24.x** or **26.x**, and Apple signing configured. Tests use Node's native TypeScript support. The app uses Expo **58**, React Native **0.88**, and React **19.3**. Use the lockfile rather than upgrading them independently.
 
-### Android build
+### Get the Android app
+
+Download [`luther-android-arm64.apk`](https://github.com/AJAmit17/luther/releases/latest/download/luther-android-arm64.apk) from the latest release on an arm64 Android phone, open it and allow the install. Android warns because it isn't from the Play Store. Install it only from this repository's releases. To check the download, compare it with the release's `checksums.txt`:
+
+```sh
+grep luther-android-arm64.apk checksums.txt | shasum -a 256 -c
+```
+
+### Android build from source
 
 JDK **17**, the Android SDK (Build Tools 37, NDK 27.1, CMake 3.22), the same Node versions as above, and an arm64 phone with USB debugging enabled. Steps are in [Build the Android APK](app/README.md#build-the-android-apk).
 
@@ -122,7 +130,7 @@ The examples below assume `luther` is on your `PATH`.
 
 ### 2. Set up and pair
 
-Build the [native iPhone app](#build-the-iphone-app) or the [local Android APK](app/README.md#build-the-android-apk), then on the Mac:
+Install the [Android app](#get-the-android-app) or build the [iPhone app](#build-the-iphone-app), then on the Mac:
 
 ```sh
 luther setup
@@ -403,7 +411,7 @@ The generator reads the shared palette and creates repository SVGs/PNGs and Icon
 
 ## Current limits
 
-- Pre-release. The phone apps are built from source; there is no TestFlight or store build yet.
+- Pre-release. The Android app is a downloadable APK, not a Play Store build; the iPhone app is built from source until TestFlight.
 - The server runs on macOS and Linux, not Windows.
 - The encryption has automated tests and a shared test vector in Go and TypeScript, but no independent audit.
 - Widgets and Live Activities are iPhone-only; iPad is not validated.
