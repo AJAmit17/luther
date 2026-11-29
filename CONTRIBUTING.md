@@ -136,7 +136,21 @@ Automated checks are not proof of physical-device, tunnel, live-agent, SSH, slee
 
 Include the user problem, why the approach helps, behavior/protocol/config changes, and verification results. Add native screenshots for visible changes; distinguish screenshots from mockups. State limitations and manual checks not performed.
 
-Update the specification when behavior changes. Do not publish secrets in fixtures/screenshots, push or tag releases without agreement, or rewrite another contributor's history.
+Update the specification when behavior changes.
+
+### Release notes and the changelog
+
+Every pull request into `main` has a `## Release notes` section in its description (the template has it). Write one line per user-visible change, starting with `- `, in words a user of the app or CLI would understand. A PR with only internal changes (CI, refactors, docs) writes `None`. The `release-notes` check fails until the section is there, and runs again when you edit the description. A release PR (`release/vX` into `main`) carries the notes for everything merged into its branch.
+
+`main` is protected: changes arrive only through pull requests that pass `server`, `app` and `release-notes` and have the code owner's review (`.github/CODEOWNERS`). Only the owner (@AJAmit17) can merge.
+
+When cutting a release, on the release branch run:
+
+```sh
+scripts/changelog.sh v0.1.2
+```
+
+It adds a `## v0.1.2 — date` section to `CHANGELOG.md` with the notes of every PR merged into `main` since the newest one the changelog already lists (`None` and missing sections are skipped). Review it, commit it with the release PR, and the site's [/changelog](https://getluther.pages.dev/changelog/) shows it after the merge. After the tag, `release.yml` opens a PR that points the Homebrew formula at it; merge that too. Do not publish secrets in fixtures/screenshots, push or tag releases without agreement, or rewrite another contributor's history.
 
 ## Releases and attribution
 

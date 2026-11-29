@@ -1,0 +1,38 @@
+---
+// The palette tokens and the saved light/dark choice, applied before first paint. Every page's <head> takes this.
+---
+<style is:inline>
+:root {
+  /* DESIGN.md: near-neutral greys and one heat orange. Light by default, dark with the system;
+     the nav's toggle (data-theme, kept in localStorage) overrides both.
+     Filled actions are #fa5d19 with white text in both modes, as the app's. */
+  --p-bg: #f9f9f9; --p-surface: #ffffff; --p-ink: #262626; --p-muted: #5c5c5c;
+  --p-accent: #fa5d19; --p-accent-ink: #ffffff; --p-action: #fa5d19; --p-action-ink: #ffffff;
+  --p-inv-bg: #0a0a0a; --p-inv-surface: #171717; --p-inv-ink: #f5f5f5; --p-inv-muted: #a3a3a3;
+  --p-inv-accent: #fa5d19; --p-inv-accent-ink: #ffffff; --p-inv-action: #fa5d19; --p-inv-action-ink: #ffffff;
+  --font-display: "Inter", system-ui, sans-serif;
+  --font-text: "Inter", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.01em;
+  --display-tracking-xl: -0.015em;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --p-bg: #0a0a0a; --p-surface: #171717; --p-ink: #f5f5f5; --p-muted: #a3a3a3;
+    --p-accent: #fa5d19; --p-accent-ink: #ffffff; --p-action: #fa5d19; --p-action-ink: #ffffff;
+    --p-inv-bg: #f9f9f9; --p-inv-surface: #ffffff; --p-inv-ink: #262626; --p-inv-muted: #5c5c5c;
+    --p-inv-accent: #fa5d19; --p-inv-accent-ink: #ffffff; --p-inv-action: #fa5d19; --p-inv-action-ink: #ffffff;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --p-bg: #0a0a0a; --p-surface: #171717; --p-ink: #f5f5f5; --p-muted: #a3a3a3;
+  --p-accent: #fa5d19; --p-accent-ink: #ffffff; --p-action: #fa5d19; --p-action-ink: #ffffff;
+  --p-inv-bg: #f9f9f9; --p-inv-surface: #ffffff; --p-inv-ink: #262626; --p-inv-muted: #5c5c5c;
+  --p-inv-accent: #fa5d19; --p-inv-accent-ink: #ffffff; --p-inv-action: #fa5d19; --p-inv-action-ink: #ffffff;
+  color-scheme: dark;
+}
+:root[data-theme="light"] { color-scheme: light; }
+</style>
+<script is:inline>try{const t=localStorage.getItem('luther-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}</script>

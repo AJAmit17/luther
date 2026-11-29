@@ -38,6 +38,7 @@ Mac: `luther serve` (Go, one binary, launchd), listens on 127.0.0.1 only
 | Never write to `~/.claude` or `~/.codex` | Those are the CLIs' stores; Luther only reads them. |
 | Agents run with the user's own CLI logins, or a Claude token the user gave Luther | User choice (Nov 9): two Claude accounts on one Mac (CLI and desktop app). The desktop app's own token stays in its store (another app's credential, rotated); the user makes a long-lived one with `claude setup-token` and hands it to Luther, which keeps it in `~/.luther/claude-accounts.json` (0600), never sends it to a phone, and passes it only as `CLAUDE_CODE_OAUTH_TOKEN` to the claude processes it starts. The CLI's Keychain login and `~/.claude` are never written: both logins stay. |
 | Visual identity: Luther's own name, wordmark and Relay mark in the visual language of `DESIGN.md` (near-neutral greys, one heat orange, Inter/Geist Mono on the site, radii 8/12/16, titles at weight 500) | User choice (Nov 9): the style, not another company's brand — no borrowed logo, name, flame or copy; open fonts stand in for proprietary ones. `app/src/lib/palette.ts` owns semantic colors; `scripts/generate-brand.swift` generates repo/mobile artwork from it. Heat is `#FA5D19` with white on it in both modes, on the app, icon and site (user choice: 3.2:1, the large-text/UI level, not 4.5:1); heat marks actions only, navigation (tab bar, header back buttons, the mockups' active tab) follows the theme's text colour. |
+| Release notes in every PR; `main` merged only by the owner; changelog written at release time | User choice (Nov 29). A PR into `main` needs a `## Release notes` section (one line per user-visible change, or `None` for internal-only work), checked by `.github/workflows/release-notes.yml`. A ruleset on `main` requires a PR, a code-owner review (`.github/CODEOWNERS`: `* @AJAmit17`) and the `server`, `app` and `release-notes` checks, and blocks force pushes and deletion. Only the admin role (the owner) may bypass it, and only to merge a PR, since nobody else can approve the owner's PRs. Nothing commits to `main` from CI: `scripts/changelog.sh VERSION` collects the merged PRs' notes into `CHANGELOG.md` on the release branch, the site's `/changelog` reads that file at build, and `release.yml` opens a PR for the Homebrew formula bump instead of pushing it. GitHub doesn't document whether its Actions bot can bypass a personal repo's ruleset, so no bot commits. |
 
 ## Phases
 
@@ -235,6 +236,12 @@ Mac: `luther serve` (Go, one binary, launchd), listens on 127.0.0.1 only
 - [x] `icons.test.ts` checks both ways: every icon the code names is mapped, every mapped icon is used. Comments are one or two lines, the why only
 - [x] On a phone: iPhone and Motorola Edge 50 Pro Release builds installed and launched
 - [ ] Follow-ups: a spacing scale with the in-between steps screens use (`space.x ± n` appears ~100 times), one tone-to-colour helper for Chip, Pill, Banner and IconButton
+
+### Phase 9r: Release notes, owner-only merges, changelog (Nov 29)
+- [x] `.github/pull_request_template.md` with `## Release notes`; `scripts/release-notes.sh` extracts it (HTML comments don't count); the `release-notes` workflow fails a PR into `main` without it, and runs again when the description is edited
+- [x] `.github/CODEOWNERS` (`* @AJAmit17`); ruleset on `main` (see decision)
+- [x] `CHANGELOG.md` backfilled from PRs #1–#25; `scripts/changelog.sh VERSION` adds the next section; the site's `/changelog` renders it, linked from the footer and the sitemap
+- [x] `release.yml` opens a PR for the Homebrew formula instead of pushing to `main`
 
 ### Phase 9l: More agents (Phase D, next)
 - [ ] GitHub Copilot CLI (#6), Kimi Code CLI (#11), Qwen Code (#12), Factory Droid (#13), Grok CLI (#14), Amp (#15): each over ACP where it has it; see the issues
