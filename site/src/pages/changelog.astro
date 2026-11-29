@@ -1,0 +1,108 @@
+---
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import Theme from '../components/Theme.astro';
+
+// CHANGELOG.md at the repo root is the source; Cloudflare Pages builds from site/ with the whole repo checked out.
+const md = readFileSync(resolve(process.cwd(), '..', 'CHANGELOG.md'), 'utf8');
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+// ponytail: inline code, links and bare URLs only; the changelog uses nothing else
+const inline = (s: string) => esc(s)
+  .replace(/`([^`]+)`/g, '<code>$1</code>')
+  .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, (_, t, u) => /^#\d+$/.test(t) ? `<a class="cl__pr" href="${u}">${t}</a>` : `<a class="link" href="${u}">${t}</a>`)
+  .replace(/(^|\s)(https:\/\/[^\s<)]+)/g, '$1<a class="link" href="$2">$2</a>');
+const releases = md.split(/^## /m).slice(1).map(block => {
+  const [head, ...rest] = block.split('\n');
+  const [version, date] = head.split(' — ');
+  return { version, date, items: rest.filter(l => l.startsWith('- ')).map(l => inline(l.slice(2))) };
+});
+---
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-ground="heat">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Changelog · Luther</title>
+<meta name="description" content="What changed in each Luther release: the CLI on your Mac and the iPhone and Android app.">
+<link rel="canonical" href="https://getluther.pages.dev/changelog/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f9f9f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&family=Geist+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/system.css">
+<link rel="stylesheet" href="/assets/layout/layout.css">
+<Theme />
+<link rel="stylesheet" href="/assets/ui/base.css">
+<link rel="stylesheet" href="/site.css">
+<style is:inline>
+.cl { padding-block: calc(var(--nav-h, 60px) + 64px) 96px; }
+.cl__head { max-width: 40rem; margin-bottom: 48px; }
+.cl__head p { margin-top: 12px; }
+.cl__rel { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 24px; padding-block: 32px; border-top: 1px solid color-mix(in srgb, var(--p-ink) 12%, transparent); }
+.cl__rel h2 { font-size: 1.25rem; margin: 0; }
+.cl__rel time, .cl__rel .cl__date { display: block; margin-top: 4px; color: var(--p-muted); font: 400 .875rem var(--font-mono); }
+.cl__rel ul { margin: 0; padding-left: 1.1em; display: grid; gap: 10px; max-width: 46rem; list-style: disc; }
+.cl__rel li { line-height: 1.55; }
+.cl__rel li::marker { color: var(--p-accent); }
+.cl__rel code { font: .9em var(--font-mono); padding: .1em .35em; border-radius: 6px; background: color-mix(in srgb, var(--p-ink) 7%, transparent); overflow-wrap: anywhere; }
+.cl__pr { color: var(--p-muted); font: .875em var(--font-mono); text-decoration: none; white-space: nowrap; }
+.cl__pr:hover { color: var(--p-accent); }
+@media (max-width: 720px) { .cl { padding-block: calc(var(--nav-h, 52px) + 32px) 64px; } .cl__rel { grid-template-columns: 1fr; gap: 12px; padding-block: 24px; } }
+</style>
+<script is:inline>document.documentElement.classList.add('mo-js','mo-safe')</script>
+</head>
+<body>
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="/"><svg class="lu-mark" viewBox="0 0 80 80" aria-hidden="true"><path d="M20 14 L20 43 Q20 55 32 55 L47 55 M60 66 L60 37 Q60 25 48 25 L33 25" fill="none" stroke="currentColor" stroke-width="12"/></svg>Luther</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="/#threads">Threads</a></div>
+      <div class="nav__item"><a class="nav__link" href="/#agents">Agents</a></div>
+      <div class="nav__item"><a class="nav__link" href="/#security">Security</a></div>
+      <div class="nav__item"><a class="nav__link" href="/changelog/" aria-current="page">Changelog</a></div>
+    </nav>
+    <div class="nav__actions">
+      <button class="lu-theme" type="button" aria-label="Switch to dark theme">
+        <svg class="lu-theme__moon" viewBox="0 0 18 18" aria-hidden="true"><path d="M15 10.6A6.5 6.5 0 1 1 7.4 3a5 5 0 0 0 7.6 7.6Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        <svg class="lu-theme__sun" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 1.5v2M9 14.5v2M1.5 9h2M14.5 9h2M3.7 3.7l1.4 1.4M12.9 12.9l1.4 1.4M3.7 14.3l1.4-1.4M12.9 5.1l1.4-1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top" class="cl">
+  <div class="wrap">
+    <div class="cl__head">
+      <h1>Changelog</h1>
+      <p class="muted">What changed in each release of the <code>luther</code> CLI and the phone app. Every line links to the pull request it came from.</p>
+    </div>
+    {releases.map(r => (
+      <section class="cl__rel" aria-labelledby={`v-${r.version}`}>
+        <div><h2 id={`v-${r.version}`}>{r.version}</h2>{r.date && (/^\d{4}-\d\d-\d\d$/.test(r.date) ? <time datetime={r.date}>{r.date}</time> : <span class="cl__date">{r.date}</span>)}</div>
+        <ul>{r.items.map(i => <li set:html={i} />)}</ul>
+      </section>
+    ))}
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__legal">
+      <span>&copy; 2026 Luther &nbsp; <a href="https://github.com/AJAmit17/luther/blob/main/LICENSE">Apache License 2.0</a></span>
+      <span><a href="https://github.com/AJAmit17/luther/blob/main/CHANGELOG.md">CHANGELOG.md on GitHub</a></span>
+    </div>
+  </div>
+</footer>
+
+<script is:inline type="module" src="/assets/system.js"></script>
+<script is:inline type="module" src="/assets/layout/layout.js"></script>
+<script is:inline src="/theme.js"></script>
+</body>
+</html>

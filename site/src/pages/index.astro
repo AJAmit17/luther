@@ -1,6 +1,7 @@
 ---
 import Phone from '../components/Phone.astro';
 import Terminal from '../components/Terminal.astro';
+import Theme from '../components/Theme.astro';
 const ic = (n: string) => `assets/icons/${n}.svg`;
 ---
 <!doctype html>
@@ -35,43 +36,9 @@ const ic = (n: string) => `assets/icons/${n}.svg`;
 <link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
 <link rel="stylesheet" href="assets/layout/layout.css">
 <link rel="stylesheet" href="assets/icons/icon.css">
-<style is:inline>
-:root {
-  /* DESIGN.md: near-neutral greys and one heat orange. Light by default, dark with the system;
-     the nav's toggle (data-theme, kept in localStorage) overrides both.
-     Filled actions are #fa5d19 with white text in both modes, as the app's. */
-  --p-bg: #f9f9f9; --p-surface: #ffffff; --p-ink: #262626; --p-muted: #5c5c5c;
-  --p-accent: #fa5d19; --p-accent-ink: #ffffff; --p-action: #fa5d19; --p-action-ink: #ffffff;
-  --p-inv-bg: #0a0a0a; --p-inv-surface: #171717; --p-inv-ink: #f5f5f5; --p-inv-muted: #a3a3a3;
-  --p-inv-accent: #fa5d19; --p-inv-accent-ink: #ffffff; --p-inv-action: #fa5d19; --p-inv-action-ink: #ffffff;
-  --font-display: "Inter", system-ui, sans-serif;
-  --font-text: "Inter", system-ui, sans-serif;
-  --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  --display-weight: 500;
-  --display-tracking: -0.01em;
-  --display-tracking-xl: -0.015em;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --p-bg: #0a0a0a; --p-surface: #171717; --p-ink: #f5f5f5; --p-muted: #a3a3a3;
-    --p-accent: #fa5d19; --p-accent-ink: #ffffff; --p-action: #fa5d19; --p-action-ink: #ffffff;
-    --p-inv-bg: #f9f9f9; --p-inv-surface: #ffffff; --p-inv-ink: #262626; --p-inv-muted: #5c5c5c;
-    --p-inv-accent: #fa5d19; --p-inv-accent-ink: #ffffff; --p-inv-action: #fa5d19; --p-inv-action-ink: #ffffff;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --p-bg: #0a0a0a; --p-surface: #171717; --p-ink: #f5f5f5; --p-muted: #a3a3a3;
-  --p-accent: #fa5d19; --p-accent-ink: #ffffff; --p-action: #fa5d19; --p-action-ink: #ffffff;
-  --p-inv-bg: #f9f9f9; --p-inv-surface: #ffffff; --p-inv-ink: #262626; --p-inv-muted: #5c5c5c;
-  --p-inv-accent: #fa5d19; --p-inv-accent-ink: #ffffff; --p-inv-action: #fa5d19; --p-inv-action-ink: #ffffff;
-  color-scheme: dark;
-}
-:root[data-theme="light"] { color-scheme: light; }
-</style>
+<Theme />
 <link rel="stylesheet" href="assets/ui/base.css">
 <link rel="stylesheet" href="assets/diagrams/diagram.css">
-<script is:inline>try{const t=localStorage.getItem('luther-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}</script>
 <script is:inline>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script is:inline src="assets/backgrounds/backgrounds.js"></script>
 <script is:inline>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
@@ -98,6 +65,7 @@ const ic = (n: string) => `assets/icons/${n}.svg`;
       <div class="nav__item"><a class="nav__link" href="#security">Security</a></div>
       <div class="nav__item"><a class="nav__link" href="#phone">Phone</a></div>
       <div class="nav__item"><a class="nav__link" href="#faq">Questions</a></div>
+      <div class="nav__item"><a class="nav__link" href="/changelog/">Changelog</a></div>
     </nav>
     <div class="nav__actions">
       <button class="lu-theme" type="button" aria-label="Switch to dark theme">
@@ -300,7 +268,7 @@ const ic = (n: string) => `assets/icons/${n}.svg`;
         <div class="span-2 footer__col"><h3>Product</h3><ul><li><a href="#threads">Threads</a></li><li><a href="#agents">Agents</a></li><li><a href="#phone">Phone</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Trust</h3><ul><li><a href="#security">Security</a></li><li><a href="#faq">Questions</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Start</h3><ul><li><a href="#setup">Setup</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Source</h3><ul><li><a href="https://github.com/AJAmit17/luther">GitHub</a></li><li><a href="https://github.com/AJAmit17/luther/issues">Issues</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Source</h3><ul><li><a href="https://github.com/AJAmit17/luther">GitHub</a></li><li><a href="https://github.com/AJAmit17/luther/issues">Issues</a></li><li><a href="/changelog/">Changelog</a></li></ul></div>
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 Luther &nbsp; <a href="https://github.com/AJAmit17/luther/blob/main/LICENSE">Apache License 2.0</a></span>
@@ -316,23 +284,6 @@ const ic = (n: string) => `assets/icons/${n}.svg`;
 <script is:inline type="module" src="assets/motion/motion.js"></script>
 <script is:inline type="module" src="assets/layout/layout.js"></script>
 <script is:inline type="module" src="assets/diagrams/mount.js"></script>
-<script is:inline>
-(() => {
-  const html = document.documentElement, btn = document.querySelector('.lu-theme');
-  const dark = () => html.dataset.theme ? html.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-  const label = () => btn.setAttribute('aria-label', dark() ? 'Switch to light theme' : 'Switch to dark theme');
-  btn.addEventListener('click', () => {
-    const next = dark() ? 'light' : 'dark';
-    html.dataset.theme = html.dataset.tone = next;
-    try { localStorage.setItem('luther-theme', next); } catch {}
-    document.querySelectorAll('meta[name="theme-color"]').forEach(m => m.content = next === 'dark' ? '#0a0a0a' : '#f9f9f9');
-    // the hero's ASCII field reads its colours when it mounts: draw it again in the new ones
-    const ascii = document.querySelector('.hero__window');
-    if (ascii?.__fx) import(new URL('assets/effects/fx.js', document.baseURI).href).then(fx => { fx.unmountAll(ascii.parentElement); fx.mountAll(ascii.parentElement); });
-    label();
-  });
-  label();
-})();
-</script>
+<script is:inline src="/theme.js"></script>
 </body>
 </html>

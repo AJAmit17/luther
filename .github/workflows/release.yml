@@ -1,12 +1,13 @@
 # On a version tag (git tag v0.2.0 && git push origin v0.2.0): build luther for
 # macOS and Linux, publish a GitHub release with the archives and checksums, and
-# point the Homebrew formula at the tag.
+# open a PR that points the Homebrew formula at the tag (main is protected).
 name: release
 on:
   push:
     tags: ["v*"]
 permissions:
-  contents: write     # the release, and the formula commit on main
+  contents: write     # the release, and the formula branch
+  pull-requests: write # the formula PR
   id-token: write     # build provenance, which install.sh checks
   attestations: write
 jobs:
@@ -30,11 +31,17 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release create "$GITHUB_REF_NAME" dist/*.tar.gz dist/checksums.txt --title "$GITHUB_REF_NAME" --generate-notes
-      - name: Point the Homebrew formula at this tag
+      - name: Open a PR pointing the Homebrew formula at this tag
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           rev=$(git rev-list -n 1 "$GITHUB_REF_NAME")
+          branch="homebrew/$GITHUB_REF_NAME"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git fetch origin main && git checkout main
+          git fetch origin main && git checkout -b "$branch" origin/main
           sed -i -E "s|tag: \"[^\"]*\"|tag: \"$GITHUB_REF_NAME\"|; s|revision: \"[^\"]*\"|revision: \"$rev\"|" Formula/luther.rb
-          git commit -am "Homebrew: luther $GITHUB_REF_NAME" && git push origin main || echo "formula already at $GITHUB_REF_NAME"
+          git commit -am "Homebrew: luther $GITHUB_REF_NAME" || { echo "formula already at $GITHUB_REF_NAME"; exit 0; }
+          git push origin "$branch"
+          gh pr create --base main --head "$branch" --title "Homebrew: luther $GITHUB_REF_NAME" \
+            --body "$(printf 'Points Formula/luther.rb at %s (%s).\n\n## Release notes\n\nNone\n' "$GITHUB_REF_NAME" "$rev")"
