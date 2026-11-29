@@ -5,7 +5,7 @@
 class Luther < Formula
   desc "Drive the coding agents on your Mac (Claude Code, Codex, more) from your phone"
   homepage "https://github.com/AJAmit17/luther"
-  url "https://github.com/AJAmit17/luther.git", tag: "v0.1.1", revision: "dc9862f5bcb118f85d95857991ed604cee6797ec"
+  url "https://github.com/AJAmit17/luther.git", tag: "v0.1.2", revision: "292cc2a4aadcc6f711962693eaa52c3a346a2b0c"
   license "Apache-2.0"
   head "https://github.com/AJAmit17/luther.git", branch: "main"
 
