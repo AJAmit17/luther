@@ -22,6 +22,8 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
+      # Keeps Gradle's downloads and build cache between runs; only runs on main write it, tags read it.
+      - uses: gradle/actions/setup-gradle@748248ddd2a24f49513d8f472f81c3a07d4d50e1 # v4
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 24
@@ -33,7 +35,7 @@ jobs:
         run: |
           npm ci
           npx expo prebuild --platform android --no-install
-          cd android && ./gradlew :app:assembleRelease -PreactNativeArchitectures=arm64-v8a --no-daemon
+          cd android && ./gradlew :app:assembleRelease -PreactNativeArchitectures=arm64-v8a --build-cache
           mkdir -p ../../dist && cp app/build/outputs/apk/release/app-release.apk ../../dist/luther-android-arm64.apk
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
