@@ -142,7 +142,7 @@ Update the specification when behavior changes.
 
 Every pull request into `main` has a `## Release notes` section in its description (the template has it). Write one line per user-visible change, starting with `- `, in words a user of the app or CLI would understand. A PR with only internal changes (CI, refactors, docs) writes `None`. The `release-notes` check fails until the section is there, and runs again when you edit the description. A release PR (`release/vX` into `main`) carries the notes for everything merged into its branch.
 
-`main` is protected: changes arrive only through pull requests that pass `server`, `app` and `release-notes` and have the code owner's review (`.github/CODEOWNERS`). Only the owner (@AJAmit17) can merge.
+`main` is protected: changes arrive only through pull requests that pass `server`, `app` and `release-notes`, with no force pushes, and only the owner (@AJAmit17) can merge them. `.github/CODEOWNERS` requests the owner's review on every PR.
 
 When cutting a release, on the release branch run:
 
