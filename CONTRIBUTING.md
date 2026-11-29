@@ -158,7 +158,7 @@ It adds a `## v0.1.2 — date` section to `CHANGELOG.md` with the notes of every
 
 ## Releases and attribution
 
-Release tooling exists, but the first real release and TestFlight distribution are separate milestones. A `v*` tag triggers `.github/workflows/release.yml`.
+Release tooling exists, but the first real release and TestFlight distribution are separate milestones. A `v*` tag on a commit in `main` triggers `.github/workflows/release.yml`; only the owner can create, move or delete `v*` tags, and a published release can't be edited (immutable releases). `checksums.txt` only catches a broken download; the build attestation is what proves `release.yml` built an archive (`gh attestation verify <file> --repo AJAmit17/luther --signer-workflow AJAmit17/luther/.github/workflows/release.yml`). Workflows may use only GitHub-owned actions, pinned by full commit SHA.
 
 `scripts/build-release.sh` replaces generated `dist/` output. Run it only when that directory is disposable. Archives include the project's `LICENSE` and `NOTICE`; the installer retains them, and the formula installs them. Before publication, verify archives/checksums, third-party licence obligations, the formula revision, and installation. Native-app distribution must also preserve applicable licence/attribution notices.
 
