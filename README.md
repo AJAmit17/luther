@@ -26,7 +26,7 @@ The Mac keeps the files and runs the agents. The phone is the controller. Reach 
 
 Agents: **Claude Code**, **Codex**, and every agent that speaks ACP: **Devin**, **OpenCode**, **Oh My Pi**, **Gemini CLI**, **Cursor**, **GitHub Copilot**, **Kimi**, **Qwen Code**, **Droid**, **Grok** and **Amp** built in, and any other you add in one line of JSON.
 
-**Status:** pre-release. The server runs on macOS (primary) and Linux. The iPhone and Android apps are built from source and installed as native apps (signed Release build on iPhone, standalone APK on Android). There is no published App Store/TestFlight installation flow yet. Device/network end-to-end checks and release work are tracked in [the project plan](docs/PLAN.md).
+**Status:** pre-release ([v0.1.1](https://github.com/AJAmit17/luther/releases/latest)). The server installs with one command on macOS (primary) and Linux. The iPhone and Android apps are not in the App Store or Play Store yet: you build them from source (a signed Release build on iPhone, a standalone APK on Android). TestFlight is next.
 
 ## What you can do
 
@@ -94,7 +94,22 @@ JDK **17**, the Android SDK (Build Tools 37, NDK 27.1, CMake 3.22), the same Nod
 
 ## Quick start
 
-### 1. Build the server
+### 1. Install the server
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/AJAmit17/luther/main/install.sh | sh
+```
+
+The installer downloads the latest release and verifies its checksum (and, with a signed-in GitHub CLI, its build provenance). If the download fails it stops; `LUTHER_FROM_SOURCE=1` builds from source instead. It installs to `~/.local/bin`; `LUTHER_BIN` changes the destination and `LUTHER_VERSION` picks a tag. Licence and attribution files go under `${XDG_DATA_HOME:-$HOME/.local/share}/luther`.
+
+Or with Homebrew:
+
+```sh
+brew tap AJAmit17/luther https://github.com/AJAmit17/luther
+brew install luther
+```
+
+Or from source:
 
 ```sh
 git clone https://github.com/AJAmit17/luther.git
@@ -103,26 +118,7 @@ go build -o luther .
 ./luther version
 ```
 
-The remaining examples assume `luther` is on your `PATH`. From the repository root, use `./server/luther` instead.
-
-An installer is also available:
-
-```sh
-curl -fsSL https://raw.githubusercontent.com/AJAmit17/luther/main/install.sh | sh
-```
-
-It downloads a matching release and verifies its checksum (and, with a signed-in GitHub CLI, its build provenance). If the download fails it stops; `LUTHER_FROM_SOURCE=1` builds from source instead. It defaults to `~/.local/bin`; `LUTHER_BIN` changes the destination and `LUTHER_VERSION` selects a tag. Private-repository downloads require appropriate GitHub access; never share or commit the token.
-
-Project licence/attribution files shipped with the download are retained under `${XDG_DATA_HOME:-$HOME/.local/share}/luther`.
-
-Homebrew support is scaffolded in [`Formula/luther.rb`](Formula/luther.rb), but the stable formula has a placeholder revision until a real release is published. For a source install before that release:
-
-```sh
-brew tap AJAmit17/luther https://github.com/AJAmit17/luther
-brew install --HEAD luther
-```
-
-The installer, release workflow, and formula are not a claim that a tagged release has already been tested or published.
+The examples below assume `luther` is on your `PATH`.
 
 ### 2. Set up and pair
 
@@ -234,7 +230,7 @@ Luther's agent tools (artifacts, starting and waiting on other threads) reach an
 
 `modes` is optional: the agent's own mode to switch to for Luther's Ask, Edits, Plan or Full. Without it the agent stays in its default mode (Plan picks a mode with "plan" in its name), and Luther answers its permission requests by the Luther mode. `luther doctor` reports a bad file; the built-ins keep working.
 
-ACP adapters share a protocol, not a guarantee of identical capabilities. Models and permissions depend on the agent. Model lists come from the agents themselves (Claude's `initialize`, Codex's `model/list`, ACP's `session/new`) and are cached in `~/.luther/models.json`. `luther doctor` shows which agents are installed. Startup has been checked against installed OpenCode, Gemini CLI, Cursor, Devin, Oh My Pi and Copilot, and every feature through Luther's API against Devin, Oh My Pi and Copilot: turns, deny/allow, all modes, models, effort, fast, `/` commands, task list, photos, usage, turn diff/revert, interrupt, compact, goals, agent tools, close/list/resume/fork, plus templates, worktrees, compares, schedules, walkthroughs and agent-started threads; fake-peer tests cover protocol flows. Live model turns and all providers' real permission paths are not universally verified. See the [end-to-end checklist](docs/PLAN.md#phase-10-end-to-end-tests).
+ACP adapters share a protocol, not a guarantee of identical capabilities. Models and permissions depend on the agent. Model lists come from the agents themselves (Claude's `initialize`, Codex's `model/list`, ACP's `session/new`) and are cached in `~/.luther/models.json`. `luther doctor` shows which agents are installed. Startup has been checked against installed OpenCode, Gemini CLI, Cursor, Devin, Oh My Pi and Copilot, and every feature through Luther's API against Devin, Oh My Pi and Copilot: turns, deny/allow, all modes, models, effort, fast, `/` commands, task list, photos, usage, turn diff/revert, interrupt, compact, goals, agent tools, close/list/resume/fork, plus templates, worktrees, compares, schedules, walkthroughs and agent-started threads; fake-peer tests cover protocol flows. Live model turns and all providers' real permission paths are not universally verified.
 
 ## Agent tools
 
@@ -374,7 +370,7 @@ For a suspected vulnerability, contact the maintainer privately through their [G
 | `app/src/widgets` | Separate-runtime widgets and Live Activities. |
 | `assets/brand` | Relay vectors, outlined wordmarks, and social artwork. |
 
-Go wire structs are authoritative; TypeScript mirrors them in `app/src/lib/protocol.ts`. Feature packages keep their behavior and routes together. See [docs/PLAN.md](docs/PLAN.md) for decisions and verification gaps.
+Go wire structs are authoritative; TypeScript mirrors them in `app/src/lib/protocol.ts`. Feature packages keep their behavior and routes together. See [docs/DECISIONS.md](docs/DECISIONS.md) for the design decisions and why.
 
 ## Development and contributing
 
@@ -407,7 +403,9 @@ The generator reads the shared palette and creates repository SVGs/PNGs and Icon
 
 ## Current limits
 
-- Pre-release; no completed public-release/TestFlight workflow is claimed.
+- Pre-release. The phone apps are built from source; there is no TestFlight or store build yet.
+- The server runs on macOS and Linux, not Windows.
+- The encryption has automated tests and a shared test vector in Go and TypeScript, but no independent audit.
 - Widgets and Live Activities are iPhone-only; iPad is not validated.
 - Provider protocols and capabilities vary and can change independently.
 - Initial usage-history scans can be slow; subsequent requests use caching.
